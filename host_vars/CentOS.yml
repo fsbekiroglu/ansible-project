@@ -1,0 +1,4 @@
+---
+nginx_port: 8082
+nginx_server_name: centos.local
+nginx_server_message: "Welcome to CentOS Nginx Server from Ansible"

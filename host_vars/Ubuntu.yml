@@ -1,0 +1,4 @@
+---
+nginx_port: 8081
+nginx_server_name: ubuntu.local
+nginx_server_message: "Welcome to Ubuntu Nginx Server from Ansible"

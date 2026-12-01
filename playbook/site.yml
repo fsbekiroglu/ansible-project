@@ -27,3 +27,31 @@
       package:
         name: nginx 
         state: present
+    
+    - name: Start and enable Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: true 
+
+    - name: Deploy Nginx dynamic configuration file
+      template:
+        src: ../templates/devops.cfg.j2
+        dest: /etc/nginx/conf.d/devops.conf
+        mode: '0644'
+        owner: root
+        group: root
+        backup: true
+      notify:
+        - Reload Nginx Service
+
+    - name: Test Nginx configuration
+      command: 
+        cmd: nginx -t
+      register: nginx_test
+      changed_when: false
+      failed_when: nginx_test.rc != 0
+
+  handlers:
+    - name: Import handlers for Nginx
+      import_tasks: ../handlers/nginx-reload.yml

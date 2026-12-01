@@ -2,5 +2,8 @@ server {
 
     listen {{ nginx_port }};
     server_name {{ nginx_server_name }};
-
+    
+    location / {
+        return 200 "{{ nginx_server_message }}";
+    }
 }
