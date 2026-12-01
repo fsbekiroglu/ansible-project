@@ -23,3 +23,7 @@
         - /opt/devops/logs
         - /opt/devops/config 
 
+    - name: Install Nginx Server for OS
+      package:
+        name: nginx 
+        state: present
