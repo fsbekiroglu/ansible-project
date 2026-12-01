@@ -11,3 +11,15 @@
       dnf:
         update_cache: yes
       when: ansible_facts.distribution == "CentOS"
+  
+  tasks:
+    - name: Create application directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - /opt/devops
+        - /opt/devops/logs
+        - /opt/devops/config 
+
